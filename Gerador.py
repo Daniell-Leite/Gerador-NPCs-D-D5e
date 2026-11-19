@@ -86,28 +86,52 @@ indice_habilidade_baixa = random.choice([
 habilidade_alta = habilidades_altas[indice_habilidade_alta]
 habilidade_baixa = habilidades_baixas[indice_habilidade_baixa]
 
-ideais = {
-    "Bom / Mau": [
+# 1. Sorteio da Tendência (Ordem + Moral)
+eixo_ordem = random.choice(["Leal", "Neutro", "Caótico"])
+eixo_moral = random.choice(["Bom", "Neutro", "Mau"])
+
+if eixo_ordem == "Neutro" and eixo_moral == "Neutro":
+    tendencia = "Neutro (N)"
+else:
+    sigla = f"{eixo_ordem[0]}{eixo_moral[0]}"
+    tendencia = f"{eixo_ordem} e {eixo_moral} ({sigla})"
+
+# 2. Ideais separados por tag de tendência
+ideais_por_tag = {
+    "Bom": [
         "Beleza (Bom)", "Caridade (Bom)", "Bem maior (Bom)",
         "Vida (Bom)", "Respeito (Bom)", "Autossacrifício (Bom)",
+    ],
+    "Mau": [
         "Dominação (Mau)", "Ganância (Mau)", "Força (Mau)",
         "Dor (Mau)", "Retribuição (Mau)", "Matança (Mau)",
     ],
-    "Leal / Caótico": [
+    "Leal": [
         "Comunidade (Leal)", "Justiça (Leal)", "Honra (Leal)",
         "Lógica (Leal)", "Responsabilidade (Leal)", "Tradição (Leal)",
+    ],
+    "Caótico": [
         "Mudança (Caótico)", "Criatividade (Caótico)", "Liberdade (Caótico)",
         "Independência (Caótico)", "Sem limites (Caótico)", "Extravagância (Caótico)",
     ],
-    "Neutro / Outro": [
+    "Neutro": [
         "Equilíbrio (Neutro)", "Conhecimento (Neutro)", "Viva e deixe viver (Neutro)",
         "Moderação (Neutro)", "Neutralidade (Neutro)", "Povo (Neutro)",
-        "Aspiração (Outro)", "Descoberta (Outro)", "Glória (Outro)",
-        "Nação (Outro)", "Redenção (Outro)", "Autoconhecimento (Outro)",
+    ],
+    "Outro": [
+        "Aspiração (Qualquer)", "Descoberta (Qualquer)", "Glória (Qualquer)",
+        "Nação (Qualquer)", "Redenção (Qualquer)", "Autoconhecimento (Qualquer)",
     ]
 }
-categoria_ideal = random.choice(list(ideais.keys()))
-ideal_escolhido = random.choice(ideais[categoria_ideal])
+
+# 3. Filtra apenas os ideais compatíveis com a tendência sorteada
+tags_permitidas = {eixo_ordem, eixo_moral, "Neutro", "Outro"}
+ideais_validos = []
+
+for tag in tags_permitidas:
+    ideais_validos.extend(ideais_por_tag[tag])
+
+ideal_escolhido = random.choice(ideais_validos)
 
 maneirismos = random.choice([
     "Inclinado a cantar, assobiar ou resmungar rapidamente",
@@ -182,6 +206,7 @@ print(f"  Dom / Talento   : {dons}")
 
 print(f"\n{borda_simples}")
 print(f"[ PERSONALIDADE E INTERAÇÃO ]")
+print(f"  Tendência       : {tendencia}")
 print(f"  Maneirismo      : {maneirismos}")
 print(f"  Interação       : {tracos_interacao}")
 print(f"  Ideal           : {ideal_escolhido}")
