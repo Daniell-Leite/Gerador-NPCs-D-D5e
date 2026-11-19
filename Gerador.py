@@ -86,61 +86,34 @@ indice_habilidade_baixa = random.choice([
 habilidade_alta = habilidades_altas[indice_habilidade_alta]
 habilidade_baixa = habilidades_baixas[indice_habilidade_baixa]
 
-ideal_bom_mau = random.choice([
-    # ideal bom
-    "Beleza",
-    "Caridade",
-    "Bem maior",
-    "Vida",
-    "Respeito",
-    "Auto sacrifício",
-    # ideal mau
-    "Dominação",
-    "Ganância",
-    "Força",
-    "Dor",
-    "Retribuição",
-    "Matança",])
-
-ideal_leal_caotico = random.choice([
-    # ideal leal
-    "Comunidade",
-    "Justiça",
-    "Honra",
-    "Lógica",
-    "Responsabilidade",
-    "Tradição",
-    # ideal caótico
-    "Mudança",
-    "Criatividade",
-    "Liberdade",
-    "Independência",
-    "Sem limites",
-    "Extravagância",
-])
-
-ideal_neutro_outro = random.choice([
-    # ideal neutro
-        "Equilíbrio",
-        "Conhecimento",
-        "Viva e deixe viver",
-        "Moderação",
-        "Neutralidade",
-        "Povo",
-        # outro ideal
-        "Aspiração",
-        "Descoberta",
-        "Glória",
-        "Nação",
-        "Redenção",
-        "Autoconhecimento",
-])
+ideais = {
+    "Bom / Mau": [
+        "Beleza (Bom)", "Caridade (Bom)", "Bem maior (Bom)",
+        "Vida (Bom)", "Respeito (Bom)", "Autossacrifício (Bom)",
+        "Dominação (Mau)", "Ganância (Mau)", "Força (Mau)",
+        "Dor (Mau)", "Retribuição (Mau)", "Matança (Mau)",
+    ],
+    "Leal / Caótico": [
+        "Comunidade (Leal)", "Justiça (Leal)", "Honra (Leal)",
+        "Lógica (Leal)", "Responsabilidade (Leal)", "Tradição (Leal)",
+        "Mudança (Caótico)", "Criatividade (Caótico)", "Liberdade (Caótico)",
+        "Independência (Caótico)", "Sem limites (Caótico)", "Extravagância (Caótico)",
+    ],
+    "Neutro / Outro": [
+        "Equilíbrio (Neutro)", "Conhecimento (Neutro)", "Viva e deixe viver (Neutro)",
+        "Moderação (Neutro)", "Neutralidade (Neutro)", "Povo (Neutro)",
+        "Aspiração (Outro)", "Descoberta (Outro)", "Glória (Outro)",
+        "Nação (Outro)", "Redenção (Outro)", "Autoconhecimento (Outro)",
+    ]
+}
+categoria_ideal = random.choice(list(ideais.keys()))
+ideal_escolhido = random.choice(ideais[categoria_ideal])
 
 maneirismos = random.choice([
     "Inclinado a cantar, assobiar ou resmungar rapidamente",
     "Fala em rimas ou de alguma outra forma peculiar",
     "Voz particularmente baixa ou alta",
-    "Palavra incompreensíveis, balbucia ou gagueja",
+    "Palavras incompreensíveis, balbucia ou gagueja",
     "Fala excessivamente clara",
     "Fala gritando",
     "Sussurros",
@@ -159,7 +132,7 @@ maneirismos = random.choice([
     "Enrola os cabelos ou puxa a barba",
 ])
 
-tracos_interacao = [
+tracos_interacao = random.choice([
     "Argumentativo",
     "Arrogante",
     "Barulhento",
@@ -172,10 +145,9 @@ tracos_interacao = [
     "Ponderado",
     "Quieto",
     "Desconfiado",
-]
-interacao = random.choice(tracos_interacao)
+])
 
-vinculo = random.choice([
+lista_vinculos = [
     "Dedicado a completar um objetivo de vida pessoal",
     "Protege membros próximos da família",
     "Protege colegas ou compatriotas",
@@ -185,5 +157,38 @@ vinculo = random.choice([
     "Protege uma lembrança especial",
     "Protege um bem valioso",
     "Em busca de vingança",
-    "Role duas vezes, ignorando resultados iguais a 10",
-])
+]
+
+# Simula o d10: se tirar 10 (chance de 1 em 10), pega dois vínculos diferentes
+if random.randint(1, 10) == 10:
+    vinculo = " e ".join(random.sample(lista_vinculos, 2))
+else:
+    vinculo = random.choice(lista_vinculos)
+
+# --- EXIBIÇÃO FORMATADA ---
+largura = 64
+borda_dupla = "=" * largura
+borda_simples = "-" * largura
+
+print(f"\n{borda_dupla}")
+print("FICHA DE PDM GERADA".center(largura))
+print(f"{borda_dupla}")
+
+print(f"\n[ CARACTERÍSTICAS FÍSICAS E HABILIDADES ]")
+print(f"  Aparência       : {aparencia}")
+print(f"  Habilidade Alta : {habilidade_alta}")
+print(f"  Habilidade Baixa: {habilidade_baixa}")
+print(f"  Dom / Talento   : {dons}")
+
+print(f"\n{borda_simples}")
+print(f"[ PERSONALIDADE E INTERAÇÃO ]")
+print(f"  Maneirismo      : {maneirismos}")
+print(f"  Interação       : {tracos_interacao}")
+print(f"  Ideal           : {ideal_escolhido}")
+
+print(f"\n{borda_simples}")
+print(f"[ HISTÓRIA E MOTIVAÇÃO ]")
+print(f"  Vínculo(s)      : {vinculo}")
+print(f"  Defeito/Segredo : {defeitos_segredos}")
+
+print(f"\n{borda_dupla}\n")
